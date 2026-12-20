@@ -1,9 +1,9 @@
 # Changelog
 
-## 0.1.0 — Initial foundation
-- Added a Java 21 / Gradle multi-project layout.
-- Added shared config and module catalogue.
-- Added Lite and Full Fabric mod entrypoints for Minecraft 1.21.11.
-- Added the Right Shift client menu and initial HUD overlays.
-- Added CI builds for both Fabric jars.
-- Reserved a separate module for the future standalone launcher.
+## Unreleased — expanded client UI and modules
+- Expanded Lite and Full HUD module catalogues.
+- Added keystrokes, armor, held item, movement speed, world time and memory widgets.
+- Added Full-only custom crosshair, hold-to-zoom and toggle sprint modules.
+- Rebuilt the Right Shift menu with category navigation, search and module toggles.
+- Added an in-game config page with accent presets, HUD backgrounds, clock format, coordinate precision and zoom level.
+- Added a draggable HUD editor with per-widget positions and reset layout.
