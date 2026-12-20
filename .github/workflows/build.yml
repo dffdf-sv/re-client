@@ -1,12 +1,14 @@
 name: Build RE Client
 
 on:
-  push:
+  pull_request:
     branches:
       - main
-      - "codex/**"
-  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: re-client-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -16,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -30,10 +32,10 @@ jobs:
           gradle-version: "9.9.4"
 
       - name: Build all modules
-        run: gradle build --no-daemon
+        run: gradle build --no-daemon --max-workers=2
 
       - name: Upload Fabric jars
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: re-client-fabric-jars
           path: |
