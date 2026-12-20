@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "reclient_full",
+  "version": "\${version}",
+  "name": "RE Client Full",
+  "description": "The full RE Client Fabric edition with an expanded HUD.",
+  "authors": ["RE Client"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.reclient.full.ReClientFullClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
