@@ -5,8 +5,11 @@ import dev.reclient.core.ClientEdition;
 import dev.reclient.core.ClientModule;
 import dev.reclient.core.ModuleCatalog;
 import dev.reclient.core.ModuleCategory;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.CharInput;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
@@ -125,8 +128,10 @@ public final class ClientMenuScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (click.button() == GLFW.GLFW_MOUSE_BUTTON_1) {
+            double mouseX = click.x();
+            double mouseY = click.y();
             int panelWidth = Math.min(760, width - 28);
             int panelHeight = Math.min(470, height - 28);
             int left = (width - panelWidth) / 2;
@@ -175,7 +180,7 @@ public final class ClientMenuScreen extends Screen {
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
@@ -190,27 +195,28 @@ public final class ClientMenuScreen extends Screen {
     }
 
     @Override
-    public boolean charTyped(char chr, int modifiers) {
-        if (searching && !Character.isISOControl(chr)) {
-            search += chr;
+    public boolean charTyped(CharInput input) {
+        int codePoint = input.codepoint();
+        if (searching && !Character.isISOControl(codePoint)) {
+            search += new String(Character.toChars(codePoint));
             scrollOffset = 0;
             return true;
         }
-        return super.charTyped(chr, modifiers);
+        return super.charTyped(input);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (searching && keyCode == GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
+    public boolean keyPressed(KeyInput input) {
+        if (searching && input.key() == GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
             search = search.substring(0, search.length() - 1);
             scrollOffset = 0;
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE && searching) {
+        if (input.key() == GLFW.GLFW_KEY_ESCAPE && searching) {
             searching = false;
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
 
     @Override
