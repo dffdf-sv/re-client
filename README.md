@@ -2,35 +2,52 @@
 
 An original Fabric-based Minecraft client project with two editions:
 
-- **RE Client Lite** — a small Fabric mod for an existing Fabric installation.
-- **RE Client Full** — a larger Fabric client mod with the same shared core and additional HUD modules.
-- **Standalone launcher** — a separate module planned for Microsoft sign-in, isolated game files and launching. It is not implemented in this first milestone.
+- **RE Client Lite** — a lightweight Fabric mod for existing installations.
+- **RE Client Full** — an expanded client with more modules and visual options.
+- **Standalone launcher** — planned separately; the launcher module is not yet implemented.
 
-The initial target is **Minecraft Java 1.21.11**, **Java 21**, **Fabric Loader**, and **Fabric API**.
+Target: **Minecraft Java 1.21.11**, **Java 21**, **Fabric Loader**, and **Fabric API**.
 
-## Current implementation
+## Current features
 
-This first foundation milestone includes:
+### Shared menu
+- Press **Right Shift** to open the custom RE Client menu.
+- Dark, accent-colour interface with HUD, Visual, Performance and General categories.
+- Search modules by name or description.
+- Toggle modules directly from the menu.
+- Open the HUD editor or client configuration from the top navigation.
 
-- A shared configuration and module catalogue.
-- A Right Shift key binding in both editions.
-- An in-game dark client menu.
-- Click-to-toggle HUD modules with settings saved to \`config/re-client.properties\`.
-- Lite HUD modules: FPS, coordinates and direction.
-- Full HUD modules: FPS, coordinates, direction, biome, clock and ping.
-- A GitHub Actions build workflow.
+### HUD modules
+Lite includes FPS, coordinates, direction, keystrokes, armor status, held item information and movement speed.
 
-The menu and HUD are the first client features, not a claim that the full launcher or every planned client feature is complete.
+Full includes all Lite HUD modules plus biome, local clock, server ping, world time and Java memory.
+
+### Full-only client modules
+- **Custom Crosshair** — draw a crosshair in the selected accent colour.
+- **Zoom** — enable the module, then hold **C** to zoom. The original FOV is restored when released.
+- **Toggle Sprint** — automatically sprint while moving forward, provided you are not sneaking or using an item.
+
+### Configuration
+The in-game Config page stores settings in the client config file:
+- Accent colour presets.
+- HUD backgrounds on/off.
+- 12-hour or 24-hour clock.
+- Decimal or block coordinates.
+- Full edition zoom FOV presets.
+- Reset all settings.
+
+### HUD editor
+Open **Right Shift → HUD Editor**. Drag individual HUD widgets to move them. Choose which widgets are visible in the Modules page. Use Reset layout to restore default positions.
 
 ## Build
 
-Install a Java 21 JDK and Gradle 9.9, then run:
+Install Java 21 and Gradle 9.9.4, then run:
 
 \`\`\`powershell
 gradle build
 \`\`\`
 
-Build a single edition:
+Build one edition:
 
 \`\`\`powershell
 gradle :lite:build
@@ -44,38 +61,12 @@ gradle :lite:runClient
 gradle :full:runClient
 \`\`\`
 
-The remapped Fabric jars are written to:
+Jars are written to lite/build/libs/ and full/build/libs/. Install one edition jar into the mods folder of a Minecraft 1.21.11 Fabric profile with the matching Fabric API. Do not install Lite and Full together.
 
-- \`lite/build/libs/\`
-- \`full/build/libs/\`
+## Standalone launcher roadmap
 
-## Install
-
-1. Install Minecraft Java 1.21.11.
-2. Install Fabric Loader for Minecraft 1.21.11.
-3. Install the matching Fabric API release.
-4. Put **one** RE Client edition jar in the Fabric \`mods\` folder.
-5. Start the Fabric profile and press **Right Shift** in-game.
-
-Do not put Lite and Full in the same mods folder at the same time: they deliberately share the same key binding and configuration.
-
-## Configuration
-
-The client creates \`config/re-client.properties\` in the active game directory. Module toggles are saved automatically. The accent colour and HUD position can be edited there.
-
-## Roadmap
-
-- [x] Initial Gradle multi-project structure.
-- [x] Shared config and module catalogue.
-- [x] Right Shift menu and initial HUD modules.
-- [ ] Search, category navigation polish and module settings.
-- [ ] Drag-and-drop HUD editor and saved layouts.
-- [ ] Full edition visual and performance modules.
-- [ ] Standalone launcher UI.
-- [ ] Microsoft account authentication and official game-file installation.
-- [ ] Launcher-based version/loader management and launch process.
-- [ ] Release packaging and installer.
+The separate launcher will use Microsoft sign-in through an authorised OAuth application, official Minecraft version metadata, Fabric Loader installation, an isolated game directory and memory settings. It will not bundle proprietary Minecraft files.
 
 ## Legal
 
-RE Client is an independent project and is not affiliated with Mojang Studios, Microsoft, or Lunar Client. Minecraft must be obtained through an authorised Minecraft account and launcher. This project does not bundle Minecraft game files.
+RE Client is an independent project and is not affiliated with Mojang Studios, Microsoft or Lunar Client. It does not bundle Minecraft game files.
