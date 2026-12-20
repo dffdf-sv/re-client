@@ -27,7 +27,7 @@ public final class HudRenderer {
         List<Widget> widgets = new ArrayList<>();
         int defaultY = 10;
         for (ClientModule module : ModuleCatalog.forEdition(edition)) {
-            if (module.category() != ModuleCategory.HUD) continue;
+            if (module.category() != ModuleCategory.HUD && !module.id().equals("memory")) continue;
             if (!editorPreview && !config.isEnabled(module)) continue;
             List<String> lines = widgetLines(client, config, module.id());
             if (lines.isEmpty()) continue;
