@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "reclient_full",
-  "version": "\${version}",
+  "version": "${version}",
   "name": "RE Client Full",
   "description": "The full RE Client Fabric edition with an expanded HUD.",
   "authors": ["RE Client"],
