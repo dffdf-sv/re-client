@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "reclient_lite",
-  "version": "\${version}",
+  "version": "${version}",
   "name": "RE Client Lite",
   "description": "A lightweight HUD and client menu for Fabric.",
   "authors": ["RE Client"],
