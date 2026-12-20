@@ -144,7 +144,7 @@ public final class HudRenderer {
         if (!editorPreview && client.options.hudHidden) return;
         int accent = parseColour(config.getAccentColour());
 
-        if (config.isEnabled("crosshair", false)) {
+        if (edition == ClientEdition.FULL && config.isEnabled("crosshair", false)) {
             int centerX = context.getScaledWindowWidth() / 2;
             int centerY = context.getScaledWindowHeight() / 2;
             context.fill(centerX - 1, centerY - 6, centerX + 2, centerY + 7, accent);
