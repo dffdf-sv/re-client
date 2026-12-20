@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "reclient_lite",
+  "version": "\${version}",
+  "name": "RE Client Lite",
+  "description": "A lightweight HUD and client menu for Fabric.",
+  "authors": ["RE Client"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.reclient.lite.ReClientLiteClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
