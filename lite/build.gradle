@@ -1,0 +1,53 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+base {
+    archivesName = 're-client-lite'
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "reclient_lite" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:\${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:\${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:\${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:\${project.fabric_api_version}"
+}
+
+sourceSets {
+    main {
+        java.srcDir rootProject.file('core/src/main/java')
+    }
+    client {
+        java.srcDir rootProject.file('core/src/fabric/java')
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
