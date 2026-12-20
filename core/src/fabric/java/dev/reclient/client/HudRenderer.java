@@ -8,6 +8,7 @@ import dev.reclient.core.ModuleCategory;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.Direction;
 
@@ -85,8 +86,10 @@ public final class HudRenderer {
             );
             case "armor" -> {
                 int equipped = 0;
-                for (int slot = 0; slot < 4; slot++) {
-                    if (!client.player.getInventory().getArmorStack(slot).isEmpty()) equipped++;
+                for (EquipmentSlot slot : List.of(
+                        EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+                        EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                    if (!client.player.getEquippedStack(slot).isEmpty()) equipped++;
                 }
                 yield List.of("Armor  " + equipped + "/4 pieces");
             }
