@@ -1,0 +1,13 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.20' apply false
+}
+
+allprojects {
+    group = findProperty('maven_group') ?: 'dev.reclient'
+    version = findProperty('mod_version') ?: '0.1.0'
+
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.fabricmc.net/' }
+    }
+}
