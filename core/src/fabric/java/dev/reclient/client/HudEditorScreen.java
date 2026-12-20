@@ -2,10 +2,12 @@ package dev.reclient.client;
 
 import dev.reclient.core.ClientConfig;
 import dev.reclient.core.ClientEdition;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
+import org.lwjgl.glfw.GLFW;
 
 public final class HudEditorScreen extends Screen {
     private final ClientEdition edition;
@@ -13,6 +15,8 @@ public final class HudEditorScreen extends Screen {
     private String draggingId;
     private int dragOffsetX;
     private int dragOffsetY;
+    private double dragMouseX;
+    private double dragMouseY;
 
     public HudEditorScreen(ClientEdition edition, ClientConfig config) {
         super(Text.literal("RE Client HUD Editor"));
@@ -44,18 +48,20 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (super.mouseClicked(mouseX, mouseY, button)) return true;
-        if (button != 0) return false;
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (super.mouseClicked(click, doubled)) return true;
+        if (click.button() != GLFW.GLFW_MOUSE_BUTTON_1) return false;
 
         var widgets = HudRenderer.collect(client, config, edition, true);
         for (int i = widgets.size() - 1; i >= 0; i--) {
             HudRenderer.Widget widget = widgets.get(i);
-            if (mouseX >= widget.x() - 5 && mouseX <= widget.x() + widget.width() + 2
-                    && mouseY >= widget.y() - 4 && mouseY <= widget.y() + widget.height() + 2) {
+            if (click.x() >= widget.x() - 5 && click.x() <= widget.x() + widget.width() + 2
+                    && click.y() >= widget.y() - 4 && click.y() <= widget.y() + widget.height() + 2) {
                 draggingId = widget.id();
-                dragOffsetX = (int) mouseX - widget.x();
-                dragOffsetY = (int) mouseY - widget.y();
+                dragOffsetX = (int) click.x() - widget.x();
+                dragOffsetY = (int) click.y() - widget.y();
+                dragMouseX = click.x();
+                dragMouseY = click.y();
                 return true;
             }
         }
@@ -63,20 +69,21 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button,
-                                double deltaX, double deltaY) {
-        if (draggingId != null && button == 0) {
+    public boolean mouseDragged(Click click, double offsetX, double offsetY) {
+        if (draggingId != null && click.button() == GLFW.GLFW_MOUSE_BUTTON_1) {
+            dragMouseX += offsetX;
+            dragMouseY += offsetY;
             config.setWidgetPosition(draggingId,
-                    (int) mouseX - dragOffsetX, (int) mouseY - dragOffsetY);
+                    (int) dragMouseX - dragOffsetX, (int) dragMouseY - dragOffsetY);
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(click, offsetX, offsetY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (button == 0) draggingId = null;
-        return super.mouseReleased(mouseX, mouseY, button);
+    public boolean mouseReleased(Click click) {
+        if (click.button() == GLFW.GLFW_MOUSE_BUTTON_1) draggingId = null;
+        return super.mouseReleased(click);
     }
 
     @Override
