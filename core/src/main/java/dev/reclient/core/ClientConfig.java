@@ -5,12 +5,17 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public final class ClientConfig {
     private static final Logger LOGGER = Logger.getLogger("RE Client");
+    private static final List<String> ACCENTS = List.of(
+            "#6C8CFF", "#32D6A0", "#FFB454", "#E879F9", "#F87171", "#E5E7EB"
+    );
+
     private final Path file;
     private final Properties values = new Properties();
 
@@ -29,38 +34,94 @@ public final class ClientConfig {
     }
 
     public synchronized boolean isEnabled(ClientModule module) {
-        return Boolean.parseBoolean(values.getProperty("module." + module.id(),
-                Boolean.toString(module.defaultEnabled())));
+        return isEnabled(module.id(), module.defaultEnabled());
+    }
+
+    public synchronized boolean isEnabled(String id, boolean fallback) {
+        return Boolean.parseBoolean(values.getProperty("module." + id, Boolean.toString(fallback)));
     }
 
     public synchronized void setEnabled(ClientModule module, boolean enabled) {
-        values.setProperty("module." + module.id(), Boolean.toString(enabled));
+        setEnabled(module.id(), enabled);
+    }
+
+    public synchronized void setEnabled(String id, boolean enabled) {
+        values.setProperty("module." + id, Boolean.toString(enabled));
         save();
     }
 
     public synchronized String getAccentColour() {
-        return values.getProperty("appearance.accent", "#6C8CFF");
+        return values.getProperty("appearance.accent", ACCENTS.get(0));
     }
 
-    public synchronized void setAccentColour(String colour) {
-        if (colour == null || !colour.matches("#[0-9a-fA-F]{6}")) {
-            throw new IllegalArgumentException("Accent colour must be a six-digit hex colour.");
-        }
-        values.setProperty("appearance.accent", colour);
+    public synchronized void cycleAccentColour() {
+        int current = ACCENTS.indexOf(getAccentColour());
+        values.setProperty("appearance.accent", ACCENTS.get((current + 1) % ACCENTS.size()));
         save();
     }
 
-    public synchronized int getHudX() {
-        return getInt("hud.x", 10);
+    public synchronized boolean isHudBackgroundEnabled() {
+        return Boolean.parseBoolean(values.getProperty("hud.background", "true"));
     }
 
-    public synchronized int getHudY() {
-        return getInt("hud.y", 10);
+    public synchronized void toggleHudBackground() {
+        values.setProperty("hud.background", Boolean.toString(!isHudBackgroundEnabled()));
+        save();
     }
 
-    public synchronized void setHudPosition(int x, int y) {
-        values.setProperty("hud.x", Integer.toString(Math.max(0, x)));
-        values.setProperty("hud.y", Integer.toString(Math.max(0, y)));
+    public synchronized boolean is24HourClock() {
+        return Boolean.parseBoolean(values.getProperty("clock.24hour", "true"));
+    }
+
+    public synchronized void toggleClockFormat() {
+        values.setProperty("clock.24hour", Boolean.toString(!is24HourClock()));
+        save();
+    }
+
+    public synchronized boolean isDetailedCoordinates() {
+        return Boolean.parseBoolean(values.getProperty("hud.coordinates.decimals", "true"));
+    }
+
+    public synchronized void toggleCoordinateFormat() {
+        values.setProperty("hud.coordinates.decimals", Boolean.toString(!isDetailedCoordinates()));
+        save();
+    }
+
+    public synchronized int getZoomFov() {
+        try {
+            return Integer.parseInt(values.getProperty("visual.zoom.fov", "30"));
+        } catch (NumberFormatException ignored) {
+            return 30;
+        }
+    }
+
+    public synchronized void cycleZoomFov() {
+        int current = getZoomFov();
+        values.setProperty("visual.zoom.fov", Integer.toString(current == 20 ? 30 : current == 30 ? 40 : 20));
+        save();
+    }
+
+    public synchronized int getWidgetX(String id, int fallback) {
+        return getInt("hud.widget." + id + ".x", fallback);
+    }
+
+    public synchronized int getWidgetY(String id, int fallback) {
+        return getInt("hud.widget." + id + ".y", fallback);
+    }
+
+    public synchronized void setWidgetPosition(String id, int x, int y) {
+        values.setProperty("hud.widget." + id + ".x", Integer.toString(Math.max(0, x)));
+        values.setProperty("hud.widget." + id + ".y", Integer.toString(Math.max(0, y)));
+        save();
+    }
+
+    public synchronized void resetWidgetPositions() {
+        values.keySet().removeIf(key -> key.toString().startsWith("hud.widget."));
+        save();
+    }
+
+    public synchronized void resetAll() {
+        values.clear();
         save();
     }
 
@@ -82,5 +143,9 @@ public final class ClientConfig {
         } catch (IOException exception) {
             LOGGER.log(Level.WARNING, "Could not save RE Client config.", exception);
         }
+    }
+
+    public Path getFile() {
+        return file;
     }
 }
