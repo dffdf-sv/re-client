@@ -25,7 +25,7 @@ public final class ModuleCatalog {
             new ClientModule("clock", "Clock", ModuleCategory.HUD, "Show your local time.", false),
             new ClientModule("ping", "Ping", ModuleCategory.HUD, "Show your server latency.", false),
             new ClientModule("world_time", "World Time", ModuleCategory.HUD, "Show in-game world time.", false),
-            new ClientModule("memory", "Memory", ModuleCategory.HUD, "Show Java memory usage.", false),
+            new ClientModule("memory", "Memory", ModuleCategory.PERFORMANCE, "Show Java memory usage.", false),
             new ClientModule("crosshair", "Custom Crosshair", ModuleCategory.VISUAL, "Draw an accent-colour crosshair.", false),
             new ClientModule("zoom", "Zoom", ModuleCategory.VISUAL, "Hold C to zoom while enabled.", false),
             new ClientModule("toggle_sprint", "Toggle Sprint", ModuleCategory.GENERAL, "Sprint automatically while moving forward.", false)
